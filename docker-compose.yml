@@ -1,0 +1,16 @@
+services:
+  # docker compose run --rm test      -> the whole test suite, Tesseract included
+  test:
+    build: .
+    entrypoint: ["pytest", "-v"]
+    command: []
+
+  # docker compose run --rm app samples/hello.png   -> OCR a file (run it twice to see the cache)
+  app:
+    build: .
+    volumes:
+      - ./samples:/app/samples
+      - cache:/data
+
+volumes:
+  cache:
